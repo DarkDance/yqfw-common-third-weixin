@@ -41,7 +41,8 @@ public class WxPayCbHelper {
             String cipherText = payResultCb.getResource().getCipherText();
             String nonce = payResultCb.getResource().getNonce();
             String associatedData = payResultCb.getResource().getAssociatedData();
-            String realCallback = DigestUtilPlus.AES.decryptGCM(
+            String realCallback = DigestUtilPlus.AES.decrypt(
+                    DigestUtilPlus.CipherTrans.GCM_NoPadding,
                     DigestUtilPlus.Base64.decodeBase64(cipherText),
                     wxPayAuth.getMerchantAesKey().getBytes(StringUtilPlus.UTF_8),
                     nonce.getBytes(StringUtilPlus.UTF_8),
@@ -74,7 +75,8 @@ public class WxPayCbHelper {
             String cipherText = payResultCb.getResource().getCipherText();
             String nonce = payResultCb.getResource().getNonce();
             String associatedData = payResultCb.getResource().getAssociatedData();
-            String realCallback = DigestUtilPlus.AES.decryptGCM(
+            String realCallback = DigestUtilPlus.AES.decrypt(
+                    DigestUtilPlus.CipherTrans.GCM_NoPadding,
                     DigestUtilPlus.Base64.decodeBase64(cipherText),
                     wxPayAuth.getMerchantAesKey().getBytes(StringUtilPlus.UTF_8),
                     nonce.getBytes(StringUtilPlus.UTF_8),
@@ -116,7 +118,7 @@ public class WxPayCbHelper {
         //获取证书
         try {
             PlantCertRedisDto plantCertRedisDto = wxPayCertApi.plantCert(wxPayAuth, weixinPemSerial);
-            boolean matchResult = DigestUtilPlus.RSA.verifyWithSHA256(waitSign.getBytes(StringUtilPlus.UTF_8), DigestUtilPlus.Base64.decodeBase64(weixinSign), DigestUtilPlus.Base64.decodeBase64(plantCertRedisDto.getPublicKey()));
+            boolean matchResult = DigestUtilPlus.RSA.verify(DigestUtilPlus.RSAAlgo.SHA256, waitSign.getBytes(StringUtilPlus.UTF_8), DigestUtilPlus.Base64.decodeBase64(weixinSign), DigestUtilPlus.Base64.decodeBase64(plantCertRedisDto.getPublicKey()));
             if (!matchResult) {
                 throw new SSLException("sign not match!");
             }

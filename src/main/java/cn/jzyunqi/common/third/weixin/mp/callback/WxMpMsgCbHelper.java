@@ -15,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang3.ArrayUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -125,7 +126,7 @@ public class WxMpMsgCbHelper {
             // 加密
             byte[] aesKey = DigestUtilPlus.Base64.decodeBase64(encryptKey);
             byte[] aesIv = Arrays.copyOfRange(Base64.decodeBase64(aesKey), 0, 16);
-            String encryptMsg = DigestUtilPlus.AES.encryptCBCNoPadding(unencrypted, aesKey, aesIv, true);
+            String encryptMsg = DigestUtilPlus.AES.encrypt(DigestUtilPlus.CipherTrans.CBC_NoPadding, unencrypted, aesKey, aesIv, true);
             //消息签名
             Long timestamp = System.currentTimeMillis() / 1000;
             String nonceStr = RandomUtilPlus.String.nextAlphanumeric(32);
@@ -148,7 +149,7 @@ public class WxMpMsgCbHelper {
         try {
             byte[] aesKey = DigestUtilPlus.Base64.decodeBase64(encryptKey);
             byte[] aesIv = Arrays.copyOfRange(Base64.decodeBase64(aesKey), 0, 16);
-            byte[] rst = DigestUtilPlus.AES.decryptCBCNoPadding(DigestUtilPlus.Base64.decodeBase64(encryptMsg), aesKey, aesIv);
+            byte[] rst = DigestUtilPlus.AES.decrypt(DigestUtilPlus.CipherTrans.CBC_NoPadding, Base64.decodeBase64(encryptMsg), aesKey, aesIv).getBytes(StandardCharsets.UTF_8);
             // 去除补位字符
             byte[] bytes = pkcs7Decode(rst);
             // 分离16位随机字符串,网络字节序和AppId

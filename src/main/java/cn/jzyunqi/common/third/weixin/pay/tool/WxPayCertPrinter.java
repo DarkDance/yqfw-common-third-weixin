@@ -58,7 +58,8 @@ public class WxPayCertPrinter {
         String associatedData = "123";
 
         //2. 使用AES-GCM解密得到微信支付的服务器证书
-        String weixinServerPem = DigestUtilPlus.AES.decryptGCM(
+        String weixinServerPem = DigestUtilPlus.AES.decrypt(
+                DigestUtilPlus.CipherTrans.GCM_NoPadding,
                 DigestUtilPlus.Base64.decodeBase64(ciphertext),
                 merchantAesKey.getBytes(StringUtilPlus.UTF_8),
                 nonce.getBytes(StringUtilPlus.UTF_8),
@@ -87,7 +88,7 @@ public class WxPayCertPrinter {
         String timestamp = "1625984027";
         String bodyS = "123";
         String waitSign = String.format("%s\n%s\n%s\n", timestamp, nonce2, bodyS);
-        boolean rst = DigestUtilPlus.RSA.verifyWithSHA256(waitSign.getBytes(StringUtilPlus.UTF_8), DigestUtilPlus.Base64.decodeBase64(signature), DigestUtilPlus.Base64.decodeBase64(weixinServerPublicKeyStr));
+        boolean rst = DigestUtilPlus.RSA.verify(DigestUtilPlus.RSAAlgo.SHA256, waitSign.getBytes(StringUtilPlus.UTF_8), DigestUtilPlus.Base64.decodeBase64(signature), DigestUtilPlus.Base64.decodeBase64(weixinServerPublicKeyStr));
         System.out.println(rst);
     }
 }

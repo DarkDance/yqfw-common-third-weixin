@@ -54,7 +54,7 @@ public class WxPayCertApi {
                         String cipherText = certData.getEncryptCertificate().getCipherText();
                         String nonce = certData.getEncryptCertificate().getNonce();
                         String associatedData = certData.getEncryptCertificate().getAssociatedData();
-                        String pem = DigestUtilPlus.AES.decryptGCM(DigestUtilPlus.Base64.decodeBase64(cipherText), wxPayAuth.getMerchantAesKey().getBytes(StringUtilPlus.UTF_8), nonce.getBytes(StringUtilPlus.UTF_8), associatedData.getBytes(StringUtilPlus.UTF_8));
+                        String pem = DigestUtilPlus.AES.decrypt(DigestUtilPlus.CipherTrans.GCM_NoPadding, DigestUtilPlus.Base64.decodeBase64(cipherText), wxPayAuth.getMerchantAesKey().getBytes(StringUtilPlus.UTF_8), nonce.getBytes(StringUtilPlus.UTF_8), associatedData.getBytes(StringUtilPlus.UTF_8));
 
                         //通过服务器证书获取服务器支付公钥
                         CertificateFactory cf = CertificateFactory.getInstance("X509");
