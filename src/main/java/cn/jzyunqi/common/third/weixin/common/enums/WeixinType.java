@@ -1,6 +1,5 @@
 package cn.jzyunqi.common.third.weixin.common.enums;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
@@ -22,7 +21,7 @@ public enum WeixinType {
     /**
      * 小程序
      */
-    MINI_APP,
+    MA,
 
     /**
      * PC端

@@ -45,7 +45,7 @@ public class WxPayOrderApi {
     public UnifiedJsapiOrderData unifiedJsapiOrder(String wxAppId, WeixinPaySubType paySubType, String outTradeNo, String simpleDesc, BigDecimal amount, int expiresInMinutes, String openId) throws BusinessException {
         WxPayAuth wxPayAuth = wxPayAuthHelper.chooseWxPayAuth(wxAppId);
         String appId = switch (paySubType.getWeixinType()) {
-            case OPEN, MINI_APP -> null;
+            case OPEN, MA -> null;
             case MP, PC -> wxPayAuth.getWxAppId();
         };
 

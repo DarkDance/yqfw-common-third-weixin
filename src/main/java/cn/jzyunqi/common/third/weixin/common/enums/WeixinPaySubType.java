@@ -15,7 +15,7 @@ public enum WeixinPaySubType {
     MP_JSAPI(WeixinType.MP, TradeType.JSAPI),
     MP_H5(WeixinType.MP, TradeType.MWEB),
     PC_NATIVE(WeixinType.PC, TradeType.NATIVE),
-    MINI_APP(WeixinType.MP, TradeType.JSAPI),
+    MINI_APP(WeixinType.MA, TradeType.JSAPI),
     ;
     private final WeixinType weixinType;
     private final TradeType tradeType;
