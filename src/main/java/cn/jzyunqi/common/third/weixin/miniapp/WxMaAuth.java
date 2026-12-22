@@ -1,23 +1,23 @@
 package cn.jzyunqi.common.third.weixin.miniapp;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 /**
  * @author wiiyaya
  * @since 2024/9/25
  */
 @Getter
-@AllArgsConstructor
+@Setter
 public class WxMaAuth {
 
     /**
      * 应用唯一标识
      */
-    private final String appId;
+    private String appId;
 
     /**
      * 应用密钥
      */
-    private final String appSecret;
+    private String appSecret;
 }
