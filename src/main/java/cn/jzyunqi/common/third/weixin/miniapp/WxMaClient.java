@@ -1,9 +1,7 @@
 package cn.jzyunqi.common.third.weixin.miniapp;
 
-import cn.jzyunqi.common.exception.BusinessException;
 import cn.jzyunqi.common.third.weixin.miniapp.qrcode.WxMaQrcodeApi;
-import cn.jzyunqi.common.third.weixin.miniapp.qrcode.WxMaQrcodeApiProxy;
-import cn.jzyunqi.common.third.weixin.miniapp.qrcode.model.QrcodeParam;
+import cn.jzyunqi.common.third.weixin.miniapp.user.WxMaUserApi;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 
@@ -13,6 +11,9 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class WxMaClient {
+
+    @Resource
+    public WxMaUserApi user;
 
     @Resource
     public WxMaQrcodeApi qrcode;

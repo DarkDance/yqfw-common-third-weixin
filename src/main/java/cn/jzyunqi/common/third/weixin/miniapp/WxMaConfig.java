@@ -1,10 +1,11 @@
 package cn.jzyunqi.common.third.weixin.miniapp;
 
 import cn.jzyunqi.common.third.weixin.common.WxHttpExchangeWrapper;
+import cn.jzyunqi.common.third.weixin.common.utils.WxFormatUtils;
 import cn.jzyunqi.common.third.weixin.miniapp.qrcode.WxMaQrcodeApi;
 import cn.jzyunqi.common.third.weixin.miniapp.qrcode.WxMaQrcodeApiProxy;
-import cn.jzyunqi.common.third.weixin.open.WxOpenClient;
-import cn.jzyunqi.common.third.weixin.open.user.WxOpenUserApiProxy;
+import cn.jzyunqi.common.third.weixin.miniapp.user.WxMaUserApi;
+import cn.jzyunqi.common.third.weixin.miniapp.user.WxMaUserApiProxy;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -30,6 +31,20 @@ public class WxMaConfig {
     @Bean
     public WxMaClient wxMaClient() {
         return new WxMaClient();
+    }
+
+    @Bean
+    public WxMaUserApiProxy wxMaUserApiProxy(WebClient.Builder webClientBuilder) {
+        WebClient webClient = webClientBuilder.clone().codecs(WxFormatUtils::jackson2ConfigSpecial).build();
+        WebClientAdapter webClientAdapter = WebClientAdapter.create(webClient);
+        webClientAdapter.setBlockTimeout(Duration.ofSeconds(5));
+        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(webClientAdapter).build();
+        return factory.createClient(WxMaUserApiProxy.class);
+    }
+
+    @Bean
+    public WxMaUserApi wxMaUserApi() {
+        return new WxMaUserApi();
     }
 
     @Bean
